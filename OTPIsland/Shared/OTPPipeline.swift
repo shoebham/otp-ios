@@ -78,7 +78,7 @@ public enum LiveActivityBridge {
             label: otp.displayLabel,
             remainingSeconds: period,
             period: period,
-            subtitle: otp.sender.isEmpty ? otp.source.rawValue.uppercased() : otp.sender
+            subtitle: Self.subtitle(for: otp)
         )
         let content = ActivityContent(
             state: state,
@@ -114,6 +114,29 @@ public enum LiveActivityBridge {
             }
             return false
         }
+    }
+
+
+    private static func subtitle(for otp: CapturedOTP) -> String {
+        // Short caption under the code — never repeat the title (e.g. DemoBank twice).
+        let fallback = otp.source == .sms ? "From Messages" : "From notification"
+        let firstLine = otp.messagePreview
+            .split(whereSeparator: \.isNewline)
+            .map(String.init)
+            .first?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+
+        guard !firstLine.isEmpty else { return fallback }
+
+        // Preview is only the code itself
+        if firstLine.filter(\.isNumber) == otp.code { return fallback }
+        // Preview is same as the label
+        if firstLine.caseInsensitiveCompare(otp.displayLabel) == .orderedSame { return fallback }
+
+        if firstLine.count > 42 {
+            return String(firstLine.prefix(40)) + "…"
+        }
+        return firstLine
     }
 
     public static func endAll() {
