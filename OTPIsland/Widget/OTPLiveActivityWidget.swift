@@ -5,7 +5,6 @@ import WidgetKit
 struct OTPLiveActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: OTPActivityAttributes.self) { context in
-            // LOCK SCREEN / banner presentation — large OTP font
             LockScreenOTPView(state: context.state, source: context.attributes.source)
         } dynamicIsland: { context in
             DynamicIsland {
@@ -37,17 +36,10 @@ struct OTPLiveActivityWidget: Widget {
                         .lineLimit(1)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if !context.state.subtitle.isEmpty {
-                        Text(context.state.subtitle)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    } else {
-                        Text(context.attributes.source == .totp ? "Authenticator code" : "One-time password")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
+                    Text(context.state.subtitle.isEmpty ? "One-time password" : context.state.subtitle)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } compactLeading: {
                 Image(systemName: iconName(for: context.attributes.source))
@@ -66,35 +58,29 @@ struct OTPLiveActivityWidget: Widget {
         }
     }
 
-    private func iconName(for source: OTPSource) -> String {
+    private func iconName(for source: OTPLiveSource) -> String {
         switch source {
         case .sms: return "message.fill"
-        case .totp: return "lock.shield.fill"
-        case .manual: return "number"
+        case .notification: return "bell.badge.fill"
         }
     }
 
     private func compactCode(_ code: String) -> String {
-        // Keep Dynamic Island trailing compact — show last 6 or full if shorter.
         let digits = code.filter(\.isNumber)
-        if digits.count > 6 {
-            return String(digits.suffix(6))
-        }
+        if digits.count > 6 { return String(digits.suffix(6)) }
         return digits
     }
 }
 
-// MARK: - Lock Screen (big font)
-
 struct LockScreenOTPView: View {
     let state: OTPActivityAttributes.ContentState
-    let source: OTPSource
+    let source: OTPLiveSource
 
     var body: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Image(systemName: source == .totp ? "lock.shield.fill" : "message.fill")
+                    Image(systemName: source == .sms ? "message.fill" : "bell.badge.fill")
                         .foregroundStyle(.orange)
                     Text(state.label)
                         .font(.subheadline.weight(.semibold))
@@ -143,16 +129,4 @@ struct LockScreenOTPView: View {
         .activityBackgroundTint(Color.black.opacity(0.35))
         .activitySystemActionForegroundColor(.orange)
     }
-}
-
-#Preview("Lock Screen", as: .content, using: OTPActivityAttributes(activityID: "1", source: .sms)) {
-    OTPLiveActivityWidget()
-} contentStates: {
-    OTPActivityAttributes.ContentState(
-        code: "482913",
-        label: "Google",
-        remainingSeconds: 22,
-        period: 60,
-        subtitle: "From message"
-    )
 }

@@ -29,6 +29,34 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "910D3FE40A2D19F4FF9BA234"
+               BuildableName = "OTPIslandMessageFilter.appex"
+               BlueprintName = "OTPIslandMessageFilter"
+               ReferencedContainer = "container:OTPIsland.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "249E851AFFDAC587EF3008C2"
+               BuildableName = "OTPIslandNotificationService.appex"
+               BlueprintName = "OTPIslandNotificationService"
+               ReferencedContainer = "container:OTPIsland.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "7B4FCCA6B288A1F5C1F50A52"
                BuildableName = "OTPIslandWidget.appex"
                BlueprintName = "OTPIslandWidget"

@@ -3,27 +3,15 @@ import SwiftUI
 struct RootView: View {
     var body: some View {
         TabView {
-            CaptureOTPView()
-                .tabItem {
-                    Label("Capture", systemImage: "text.viewfinder")
-                }
+            InboxView()
+                .tabItem { Label("Inbox", systemImage: "message.badge.filled.fill") }
 
-            AccountsView()
-                .tabItem {
-                    Label("Authenticator", systemImage: "lock.shield")
-                }
+            SetupView()
+                .tabItem { Label("Setup", systemImage: "gearshape.2") }
 
             AboutView()
-                .tabItem {
-                    Label("About", systemImage: "info.circle")
-                }
+                .tabItem { Label("About", systemImage: "info.circle") }
         }
         .tint(.orange)
     }
-}
-
-#Preview {
-    RootView()
-        .environmentObject(AccountStore())
-        .environmentObject(LiveActivityManager.shared)
 }

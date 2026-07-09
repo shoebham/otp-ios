@@ -28,25 +28,28 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.shoebham.OTPIsland
         PRODUCT_NAME: OTPIsland
         INFOPLIST_FILE: OTPIsland/App/Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: OTP Island
-        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
-        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-        INFOPLIST_KEY_NSSupportsLiveActivities: YES
         CODE_SIGN_ENTITLEMENTS: OTPIsland/App/OTPIsland.entitlements
         CODE_SIGN_STYLE: Automatic
         CURRENT_PROJECT_VERSION: 1
-        MARKETING_VERSION: 1.0.0
+        MARKETING_VERSION: 1.1.0
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_EMIT_LOC_STRINGS: YES
+        INFOPLIST_KEY_CFBundleDisplayName: OTP Island
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/Frameworks"
     dependencies:
       - target: OTPIslandWidget
+        embed: true
+      - target: OTPIslandMessageFilter
+        embed: true
+      - target: OTPIslandNotificationService
         embed: true
     info:
       path: OTPIsland/App/Info.plist
@@ -65,24 +68,22 @@ targets:
     platform: iOS
     sources:
       - path: OTPIsland/Widget
-      - path: OTPIsland/Shared
+      - path: OTPIsland/Shared/OTPActivityAttributes.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.shoebham.OTPIsland.widget
         PRODUCT_NAME: OTPIslandWidget
         INFOPLIST_FILE: OTPIsland/Widget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: OTPIsland/Widget/OTPIslandWidget.entitlements
         CODE_SIGN_STYLE: Automatic
         CURRENT_PROJECT_VERSION: 1
-        MARKETING_VERSION: 1.0.0
+        MARKETING_VERSION: 1.1.0
         GENERATE_INFOPLIST_FILE: YES
-        SWIFT_EMIT_LOC_STRINGS: YES
         SKIP_INSTALL: YES
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/Frameworks"
           - "@executable_path/../../Frameworks"
-        INFOPLIST_KEY_CFBundleDisplayName: OTP Island
-        INFOPLIST_KEY_NSHumanReadableCopyright: ""
     info:
       path: OTPIsland/Widget/Info.plist
       properties:
@@ -92,12 +93,73 @@ targets:
         NSSupportsLiveActivities: true
         NSSupportsLiveActivitiesFrequentUpdates: true
 
+  OTPIslandMessageFilter:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: OTPIsland/MessageFilter
+      - path: OTPIsland/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shoebham.OTPIsland.messagefilter
+        PRODUCT_NAME: OTPIslandMessageFilter
+        INFOPLIST_FILE: OTPIsland/MessageFilter/Info.plist
+        CODE_SIGN_ENTITLEMENTS: OTPIsland/MessageFilter/OTPIslandMessageFilter.entitlements
+        CODE_SIGN_STYLE: Automatic
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.1.0
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+    dependencies: []
+    info:
+      path: OTPIsland/MessageFilter/Info.plist
+      properties:
+        CFBundleDisplayName: OTP Island Filter
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.identitylookup.message-filter
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MessageFilterHandler
+
+  OTPIslandNotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: OTPIsland/NotificationService
+      - path: OTPIsland/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shoebham.OTPIsland.notificationservice
+        PRODUCT_NAME: OTPIslandNotificationService
+        INFOPLIST_FILE: OTPIsland/NotificationService/Info.plist
+        CODE_SIGN_ENTITLEMENTS: OTPIsland/NotificationService/OTPIslandNotificationService.entitlements
+        CODE_SIGN_STYLE: Automatic
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.1.0
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+    info:
+      path: OTPIsland/NotificationService/Info.plist
+      properties:
+        CFBundleDisplayName: OTP Island Notifications
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+
 schemes:
   OTPIsland:
     build:
       targets:
         OTPIsland: all
         OTPIslandWidget: all
+        OTPIslandMessageFilter: all
+        OTPIslandNotificationService: all
     run:
       config: Debug
     archive:

@@ -1,95 +1,80 @@
 # OTP Island
 
-iOS app that extracts one-time passwords with **native Apple frameworks** and pins them to the **Dynamic Island** (unlocked) and **Lock Screen** (large monospaced digits) via **Live Activities**.
+Captures one-time passwords from **incoming SMS** and **this app’s notifications**, then shows them on the **Dynamic Island** (unlocked) and **Lock Screen** (large monospaced digits) via Live Activities.
 
-![iOS 17.0+](https://img.shields.io/badge/iOS-17.0%2B-blue) ![SwiftUI](https://img.shields.io/badge/SwiftUI-ActivityKit-orange)
+## How capture works (iOS reality)
 
-## Features
+Apple does **not** allow third-party apps to:
 
-| Feature | Implementation |
-|--------|----------------|
-| OTP extraction from SMS/email text | `NaturalLanguage` tokenizer + keyword-aware regex |
-| Dynamic Island (compact / expanded / minimal) | `ActivityKit` + Widget extension |
-| Lock Screen large OTP | Live Activity lock-screen presentation |
-| Authenticator (TOTP) | `CryptoKit` HMAC-SHA1/256/512 (RFC 6238) |
-| Paste & sample messages | Capture tab |
-| Pin / end Live Activity | One tap |
+- Read the Messages inbox
+- Read other apps’ notifications (Messages, banking apps, Gmail, …)
 
-## Why not auto-read SMS?
+This project uses the **only supported hooks**:
 
-Apple does **not** allow third-party apps to read the Messages inbox. OTP Island therefore:
+| Source | Mechanism | What you get |
+|--------|-----------|----------------|
+| **SMS / MMS** | [Message Filter extension](https://developer.apple.com/documentation/identitylookup/sms-and-mms-message-filtering) (`IdentityLookup`) | Message body + sender for **unknown senders** only (not in Contacts), after the user enables the filter |
+| **Push to this app** | Notification Service Extension | OTP text inside **your** remote notifications (`mutable-content: 1`) |
 
-1. Lets you **paste** (or share) the message text,
-2. Optionally detects a fresh clipboard OTP when you return to the app,
-3. Or uses **TOTP** accounts like any authenticator.
+When an OTP is found:
 
-Extraction still uses on-device Apple models (`NaturalLanguage`) — no server, no cloud LLM required.
+1. On-device extraction (`NaturalLanguage` + keyword-aware regex)
+2. Saved to App Group (`group.com.shoebham.OTPIsland`)
+3. Live Activity started → Dynamic Island + Lock Screen
+4. Local notification (SMS path) so you get a banner even if the Island start is deferred
 
-## Requirements
+## Setup on device
 
-- Xcode 15+ (recommended Xcode 16 / 26)
-- iOS 17.0+ device or simulator
-- **Dynamic Island** hardware (iPhone 14 Pro and later) for island UI  
-  Lock Screen Live Activity works on all Live Activity–capable devices
-- Live Activities enabled for the app in **Settings**
+1. Build & run **OTPIsland** on a physical iPhone (set Signing Team for **all four targets**).
+2. Accept **notifications**.
+3. **Settings → Messages → Unknown & Spam**
+   - Enable **Filter Unknown Senders**
+   - Under **SMS Filtering**, select **OTP Island**
+4. **Settings → OTP Island → Live Activities → On**
+5. Send a test SMS from a number **not** in Contacts that contains a 4–8 digit code.
 
-## Open & run
+Use **Inbox → ⋯ → Simulate sample SMS** to exercise the pipeline without a real message.
 
-```bash
-# Generate the Xcode project (requires XcodeGen)
-brew install xcodegen
-xcodegen generate
+## Targets
 
-open OTPIsland.xcodeproj
-```
-
-1. Select the **OTPIsland** scheme and a physical iPhone (island + lock screen behave best on device).
-2. Set your **Team** under Signing for both `OTPIsland` and `OTPIslandWidget`.
-3. Build & run (`⌘R`).
-4. **Capture** tab → pick a sample SMS or paste a real one → **Pin to Island**.
-5. Lock the phone to see the **large OTP** on the Lock Screen; unlock to see the **Dynamic Island**.
-
-### Authenticator tab
-
-- Add a TOTP secret (Base32) or paste an `otpauth://totp/...` URI.
-- Tap the island icon to pin that account’s rotating code.
+| Target | Role |
+|--------|------|
+| `OTPIsland` | Main SwiftUI app (inbox, setup, about) |
+| `OTPIslandMessageFilter` | SMS filter extension — sees unknown-sender SMS |
+| `OTPIslandNotificationService` | Rewrites this app’s OTP pushes + starts Live Activity |
+| `OTPIslandWidget` | Live Activity UI (Island + Lock Screen) |
 
 ## Project layout
 
 ```
 OTPIsland/
-  App/                 # SwiftUI app (capture, accounts, about)
-  Shared/              # OTP models, extractor, TOTP, Activity attributes
-  Widget/              # Live Activity / Dynamic Island UI
-project.yml            # XcodeGen spec
+  App/                  # UI + AppDelegate (notification actions)
+  Shared/               # Extractor, App Group store, Live Activity bridge
+  MessageFilter/        # ILMessageFilterExtension
+  NotificationService/  # UNNotificationServiceExtension
+  Widget/               # ActivityKit presentations
+project.yml             # XcodeGen
 ```
 
-## Architecture
+```bash
+brew install xcodegen   # if needed
+xcodegen generate
+open OTPIsland.xcodeproj
+```
 
-```
-┌──────────────────┐     extract      ┌─────────────────┐
-│  Paste / TOTP    │ ───────────────► │  OTPExtractor   │
-│  Capture UI      │                  │  (NaturalLang.) │
-└────────┬─────────┘                  └────────┬────────┘
-         │                                     │
-         │            ActivityKit              ▼
-         │         ┌──────────────────────────────────┐
-         └────────►│  LiveActivityManager             │
-                   │  start / update / end            │
-                   └─────────────────┬────────────────┘
-                                     │
-                   ┌─────────────────▼────────────────┐
-                   │  OTPIslandWidget (WidgetKit)     │
-                   │  • Dynamic Island compact/expand │
-                   │  • Lock Screen big font OTP      │
-                   └──────────────────────────────────┘
-```
+### App Group
+
+All targets share:
+
+`group.com.shoebham.OTPIsland`
+
+In [Apple Developer](https://developer.apple.com) → Identifiers, create this App Group and enable it for the App ID and each extension ID (Xcode can do this when you enable App Groups under Signing & Capabilities).
 
 ## Privacy
 
-- All extraction and TOTP generation run **on-device**.
-- No network permission is requested.
-- Account secrets are stored in app container `UserDefaults` (suitable for personal use; harden with Keychain for production shipping).
+- SMS/notification text is processed **on-device only**
+- No network permission required for the SMS path
+- History lives in the shared App Group container
 
 ## License
 

@@ -7,30 +7,57 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		108C3F748E3F3EC604B1C798 /* CaptureOTPView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1E9BDA671B0DB5FF126BCF /* CaptureOTPView.swift */; };
 		17260790ED4BD748BA3C0F9F /* OTPActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE09B010134BD20FA239D084 /* OTPActivityAttributes.swift */; };
-		2043996891F88BF511AFE4C9 /* TOTPGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2628E3A38680313B7D082A5E /* TOTPGenerator.swift */; };
+		1A1F76FC68B91ECA10F379E4 /* OTPStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB43325F9D5E13B99A0AD35A /* OTPStore.swift */; };
 		24A43BACD50F6155C471FF2C /* OTPLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE760DAF2810EEC6EBD7440 /* OTPLiveActivityWidget.swift */; };
-		25927B964C609B6657EBBD69 /* OTPAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98447776A5B760C653380C7 /* OTPAccount.swift */; };
 		323D5B3A795D437BA99AAA40 /* OTPExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B98C53006ECDB574B752E0C /* OTPExtractor.swift */; };
-		3A66D1510921A51A8F055474 /* OTPExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B98C53006ECDB574B752E0C /* OTPExtractor.swift */; };
+		37CEDE803D7639FED750EF09 /* InboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAE2C4DCFBDCF8FF31FD3B94 /* InboxView.swift */; };
+		3BBF7726B0F82E3E1DFFD64E /* OTPActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE09B010134BD20FA239D084 /* OTPActivityAttributes.swift */; };
+		3FCAA7D5CB95F745A561B4FE /* MessageFilterHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED9D3B6688C456174AF3E39 /* MessageFilterHandler.swift */; };
 		41E7F15F5EFB26DC51C88B03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 543C6A09AD15994E7A0F4371 /* Assets.xcassets */; };
-		51415CD7E76E63C6D618BAD0 /* ClipboardOTPWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B96C1D148B61AD3AFE91C04D /* ClipboardOTPWatcher.swift */; };
+		48E19AE3B74A9BAA86469FB5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD85F3A3FD063BA35072D496 /* NotificationService.swift */; };
+		52E643345824A63BB661D5CD /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C80F788D02B25FD41F9A7CE /* AppGroup.swift */; };
 		565B10BCBEB479D7706727AE /* OTPIslandApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 859C15C43BDAF6263FD0E066 /* OTPIslandApp.swift */; };
+		5C7955F226E53F00EB2A51CA /* CapturedOTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE72482FD6DC7223E6738D72 /* CapturedOTP.swift */; };
 		6655C5DB56CDA7C2D7B19204 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8A6638E4A41D1A5DB3D23F4 /* RootView.swift */; };
-		68AA5FC904EC978462EFD76C /* TOTPGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2628E3A38680313B7D082A5E /* TOTPGenerator.swift */; };
+		86E0F469A2F2B548BA4B9EAC /* CapturedOTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE72482FD6DC7223E6738D72 /* CapturedOTP.swift */; };
 		91976B58CCFD814C1695EDC6 /* OTPIslandWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D3F7CB57CCBF29DF112CD0CD /* OTPIslandWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		9C71FD9AC95631CBBADFD849 /* AccountStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A6226829763DC676FE66DD /* AccountStore.swift */; };
-		A20FD5C4426601A530BBC2D1 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C988E503DC8BB2C27F539DC0 /* LiveActivityManager.swift */; };
+		91BB8B721A390E999819CB67 /* OTPStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB43325F9D5E13B99A0AD35A /* OTPStore.swift */; };
+		94ECEC5BD3005909652A852A /* OTPIslandMessageFilter.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B4272673B55D92C6213FC59E /* OTPIslandMessageFilter.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9CB1FEB4A6B4923DA6388551 /* OTPExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B98C53006ECDB574B752E0C /* OTPExtractor.swift */; };
 		A4634A1B7852E6C94D6582EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5FBEDE5130344F5779C24879 /* Assets.xcassets */; };
+		ABF160CB5B7D4D1215F10910 /* OTPPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71030B042D8C9482FAAB8567 /* OTPPipeline.swift */; };
+		AD53C5CDF2D31401EB93B352 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7C3E707D4DF732E1840F8D /* SetupView.swift */; };
+		B04110294FE15FB7A4CEA4D2 /* OTPInboxViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53234CCE31990D209393E21C /* OTPInboxViewModel.swift */; };
+		C68C9DEF86C6293FBBB15D08 /* OTPActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE09B010134BD20FA239D084 /* OTPActivityAttributes.swift */; };
 		C78D2170AA77257BB288F927 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 976C947332CC7B7E4B7EF941 /* AboutView.swift */; };
 		C9F48941A53FD53FF7EF88B0 /* OTPActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE09B010134BD20FA239D084 /* OTPActivityAttributes.swift */; };
 		D082FF2212E93A3D7BC6A469 /* OTPIslandWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1241501D2496E6234B23F8D5 /* OTPIslandWidgetBundle.swift */; };
-		DC9C7B7A455B920C199F8051 /* OTPAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98447776A5B760C653380C7 /* OTPAccount.swift */; };
-		F1483DBE13BA90DE105BD61E /* AccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF6435AEE47ED5D1363692A /* AccountsView.swift */; };
+		D0CA6B7EE5350240D2D45DB2 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C80F788D02B25FD41F9A7CE /* AppGroup.swift */; };
+		DD1B358D3874B1D414B35B04 /* OTPExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B98C53006ECDB574B752E0C /* OTPExtractor.swift */; };
+		E31F910EF67312E22538FAA1 /* OTPIslandNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 79175B6A6D469668F4FBB5A3 /* OTPIslandNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EB3594DC611687AD0D4AD6AC /* OTPPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71030B042D8C9482FAAB8567 /* OTPPipeline.swift */; };
+		ECCB4BD4A8AAA8CEF44D78CA /* CapturedOTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE72482FD6DC7223E6738D72 /* CapturedOTP.swift */; };
+		F6895F85A646CC26343618E7 /* OTPPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71030B042D8C9482FAAB8567 /* OTPPipeline.swift */; };
+		F8817EC0A1090422E005DE54 /* OTPStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB43325F9D5E13B99A0AD35A /* OTPStore.swift */; };
+		F96D43A7A7669AA22E56669E /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C80F788D02B25FD41F9A7CE /* AppGroup.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		1D48361B062691BA437823ED /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 39FEE22B4718AD2CA53380F9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 910D3FE40A2D19F4FF9BA234;
+			remoteInfo = OTPIslandMessageFilter;
+		};
+		215A889A439AC1B37AC05266 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 39FEE22B4718AD2CA53380F9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 249E851AFFDAC587EF3008C2;
+			remoteInfo = OTPIslandNotificationService;
+		};
 		2F0A7B5F05A6BD577DD32516 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 39FEE22B4718AD2CA53380F9 /* Project object */;
@@ -48,6 +75,8 @@
 			dstSubfolderSpec = 13;
 			files = (
 				91976B58CCFD814C1695EDC6 /* OTPIslandWidget.appex in Embed Foundation Extensions */,
+				94ECEC5BD3005909652A852A /* OTPIslandMessageFilter.appex in Embed Foundation Extensions */,
+				E31F910EF67312E22538FAA1 /* OTPIslandNotificationService.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -56,33 +85,64 @@
 
 /* Begin PBXFileReference section */
 		1241501D2496E6234B23F8D5 /* OTPIslandWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPIslandWidgetBundle.swift; sourceTree = "<group>"; };
+		1898B62D19481D3B2BC4B1D3 /* OTPIslandWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OTPIslandWidget.entitlements; sourceTree = "<group>"; };
 		2512A6D2B44AA2FA41E12762 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		2628E3A38680313B7D082A5E /* TOTPGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOTPGenerator.swift; sourceTree = "<group>"; };
+		2CF93EEA173CCBA58560B752 /* OTPIslandMessageFilter.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OTPIslandMessageFilter.entitlements; sourceTree = "<group>"; };
+		3C80F788D02B25FD41F9A7CE /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		3F50DA496F1063B86D67957D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4B98C53006ECDB574B752E0C /* OTPExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPExtractor.swift; sourceTree = "<group>"; };
+		53234CCE31990D209393E21C /* OTPInboxViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPInboxViewModel.swift; sourceTree = "<group>"; };
 		543C6A09AD15994E7A0F4371 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5FBEDE5130344F5779C24879 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		671C9B7ADD5A607A1D4CD672 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		6FE760DAF2810EEC6EBD7440 /* OTPLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPLiveActivityWidget.swift; sourceTree = "<group>"; };
+		71030B042D8C9482FAAB8567 /* OTPPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPPipeline.swift; sourceTree = "<group>"; };
+		719FBBCBEF7FFB50AB73C116 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		79175B6A6D469668F4FBB5A3 /* OTPIslandNotificationService.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OTPIslandNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		859C15C43BDAF6263FD0E066 /* OTPIslandApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPIslandApp.swift; sourceTree = "<group>"; };
+		8C7C3E707D4DF732E1840F8D /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		976C947332CC7B7E4B7EF941 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
-		AAF6435AEE47ED5D1363692A /* AccountsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountsView.swift; sourceTree = "<group>"; };
-		B96C1D148B61AD3AFE91C04D /* ClipboardOTPWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardOTPWatcher.swift; sourceTree = "<group>"; };
-		C0A6226829763DC676FE66DD /* AccountStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountStore.swift; sourceTree = "<group>"; };
-		C988E503DC8BB2C27F539DC0 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		A045A8228A4A9E652B9CEC03 /* OTPIslandNotificationService.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OTPIslandNotificationService.entitlements; sourceTree = "<group>"; };
+		AAE2C4DCFBDCF8FF31FD3B94 /* InboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxView.swift; sourceTree = "<group>"; };
+		B4272673B55D92C6213FC59E /* OTPIslandMessageFilter.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OTPIslandMessageFilter.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB43325F9D5E13B99A0AD35A /* OTPStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPStore.swift; sourceTree = "<group>"; };
+		BED9D3B6688C456174AF3E39 /* MessageFilterHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageFilterHandler.swift; sourceTree = "<group>"; };
 		CA91C192A6020A4D197674AE /* OTPIsland.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OTPIsland.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD85F3A3FD063BA35072D496 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		D16AF14FB0CD7171E2DA173B /* OTPIsland.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OTPIsland.entitlements; sourceTree = "<group>"; };
 		D3F7CB57CCBF29DF112CD0CD /* OTPIslandWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OTPIslandWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		D98447776A5B760C653380C7 /* OTPAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPAccount.swift; sourceTree = "<group>"; };
-		DA1E9BDA671B0DB5FF126BCF /* CaptureOTPView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureOTPView.swift; sourceTree = "<group>"; };
 		DE09B010134BD20FA239D084 /* OTPActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPActivityAttributes.swift; sourceTree = "<group>"; };
 		E8A6638E4A41D1A5DB3D23F4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		EE72482FD6DC7223E6738D72 /* CapturedOTP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapturedOTP.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		213E6D33F2DA82FF9BE0F11E /* MessageFilter */ = {
+			isa = PBXGroup;
+			children = (
+				719FBBCBEF7FFB50AB73C116 /* Info.plist */,
+				BED9D3B6688C456174AF3E39 /* MessageFilterHandler.swift */,
+				2CF93EEA173CCBA58560B752 /* OTPIslandMessageFilter.entitlements */,
+			);
+			path = MessageFilter;
+			sourceTree = "<group>";
+		};
+		225BEE372A854B710BB946A8 /* NotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				3F50DA496F1063B86D67957D /* Info.plist */,
+				CD85F3A3FD063BA35072D496 /* NotificationService.swift */,
+				A045A8228A4A9E652B9CEC03 /* OTPIslandNotificationService.entitlements */,
+			);
+			path = NotificationService;
+			sourceTree = "<group>";
+		};
 		30324B55C2A4AA9EDAD7BD9C /* OTPIsland */ = {
 			isa = PBXGroup;
 			children = (
 				8C26ECD66C89858BD915C943 /* App */,
+				213E6D33F2DA82FF9BE0F11E /* MessageFilter */,
+				225BEE372A854B710BB946A8 /* NotificationService */,
 				F9A19A3257B5AB596145D274 /* Shared */,
 				398B1BA96F08B3ABD3979427 /* Widget */,
 			);
@@ -94,6 +154,7 @@
 			children = (
 				5FBEDE5130344F5779C24879 /* Assets.xcassets */,
 				671C9B7ADD5A607A1D4CD672 /* Info.plist */,
+				1898B62D19481D3B2BC4B1D3 /* OTPIslandWidget.entitlements */,
 				1241501D2496E6234B23F8D5 /* OTPIslandWidgetBundle.swift */,
 				6FE760DAF2810EEC6EBD7440 /* OTPLiveActivityWidget.swift */,
 			);
@@ -112,6 +173,8 @@
 			isa = PBXGroup;
 			children = (
 				CA91C192A6020A4D197674AE /* OTPIsland.app */,
+				B4272673B55D92C6213FC59E /* OTPIslandMessageFilter.appex */,
+				79175B6A6D469668F4FBB5A3 /* OTPIslandNotificationService.appex */,
 				D3F7CB57CCBF29DF112CD0CD /* OTPIslandWidget.appex */,
 			);
 			name = Products;
@@ -134,9 +197,9 @@
 			isa = PBXGroup;
 			children = (
 				976C947332CC7B7E4B7EF941 /* AboutView.swift */,
-				AAF6435AEE47ED5D1363692A /* AccountsView.swift */,
-				DA1E9BDA671B0DB5FF126BCF /* CaptureOTPView.swift */,
+				AAE2C4DCFBDCF8FF31FD3B94 /* InboxView.swift */,
 				E8A6638E4A41D1A5DB3D23F4 /* RootView.swift */,
+				8C7C3E707D4DF732E1840F8D /* SetupView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -144,9 +207,7 @@
 		B4C4F8482CC6B82270D649C5 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				C0A6226829763DC676FE66DD /* AccountStore.swift */,
-				B96C1D148B61AD3AFE91C04D /* ClipboardOTPWatcher.swift */,
-				C988E503DC8BB2C27F539DC0 /* LiveActivityManager.swift */,
+				53234CCE31990D209393E21C /* OTPInboxViewModel.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -154,10 +215,12 @@
 		F9A19A3257B5AB596145D274 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				D98447776A5B760C653380C7 /* OTPAccount.swift */,
+				3C80F788D02B25FD41F9A7CE /* AppGroup.swift */,
+				EE72482FD6DC7223E6738D72 /* CapturedOTP.swift */,
 				DE09B010134BD20FA239D084 /* OTPActivityAttributes.swift */,
 				4B98C53006ECDB574B752E0C /* OTPExtractor.swift */,
-				2628E3A38680313B7D082A5E /* TOTPGenerator.swift */,
+				71030B042D8C9482FAAB8567 /* OTPPipeline.swift */,
+				BB43325F9D5E13B99A0AD35A /* OTPStore.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -165,6 +228,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		249E851AFFDAC587EF3008C2 /* OTPIslandNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 266B47CD2E536DFE829442A0 /* Build configuration list for PBXNativeTarget "OTPIslandNotificationService" */;
+			buildPhases = (
+				D1EF365525EC8039320C8ADB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OTPIslandNotificationService;
+			packageProductDependencies = (
+			);
+			productName = OTPIslandNotificationService;
+			productReference = 79175B6A6D469668F4FBB5A3 /* OTPIslandNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		7B4FCCA6B288A1F5C1F50A52 /* OTPIslandWidget */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1BC62F9FE3770FF12E77162A /* Build configuration list for PBXNativeTarget "OTPIslandWidget" */;
@@ -183,6 +263,23 @@
 			productReference = D3F7CB57CCBF29DF112CD0CD /* OTPIslandWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		910D3FE40A2D19F4FF9BA234 /* OTPIslandMessageFilter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D9D11A60578FAFEA40E23373 /* Build configuration list for PBXNativeTarget "OTPIslandMessageFilter" */;
+			buildPhases = (
+				B7DD55EF232A7C649985359F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OTPIslandMessageFilter;
+			packageProductDependencies = (
+			);
+			productName = OTPIslandMessageFilter;
+			productReference = B4272673B55D92C6213FC59E /* OTPIslandMessageFilter.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		E21F961621A5BFA3DAE6C816 /* OTPIsland */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 96E514D710CF0138088E775F /* Build configuration list for PBXNativeTarget "OTPIsland" */;
@@ -195,6 +292,8 @@
 			);
 			dependencies = (
 				BB68158069093F05EF53289E /* PBXTargetDependency */,
+				C3ED15409A0FAB535F3D3F9A /* PBXTargetDependency */,
+				FECDF9765CECE12174CD9F4A /* PBXTargetDependency */,
 			);
 			name = OTPIsland;
 			packageProductDependencies = (
@@ -212,7 +311,13 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
+					249E851AFFDAC587EF3008C2 = {
+						ProvisioningStyle = Automatic;
+					};
 					7B4FCCA6B288A1F5C1F50A52 = {
+						ProvisioningStyle = Automatic;
+					};
+					910D3FE40A2D19F4FF9BA234 = {
 						ProvisioningStyle = Automatic;
 					};
 					E21F961621A5BFA3DAE6C816 = {
@@ -235,6 +340,8 @@
 			projectRoot = "";
 			targets = (
 				E21F961621A5BFA3DAE6C816 /* OTPIsland */,
+				910D3FE40A2D19F4FF9BA234 /* OTPIslandMessageFilter */,
+				249E851AFFDAC587EF3008C2 /* OTPIslandNotificationService */,
 				7B4FCCA6B288A1F5C1F50A52 /* OTPIslandWidget */,
 			);
 		};
@@ -264,12 +371,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				25927B964C609B6657EBBD69 /* OTPAccount.swift in Sources */,
 				C9F48941A53FD53FF7EF88B0 /* OTPActivityAttributes.swift in Sources */,
-				3A66D1510921A51A8F055474 /* OTPExtractor.swift in Sources */,
 				D082FF2212E93A3D7BC6A469 /* OTPIslandWidgetBundle.swift in Sources */,
 				24A43BACD50F6155C471FF2C /* OTPLiveActivityWidget.swift in Sources */,
-				68AA5FC904EC978462EFD76C /* TOTPGenerator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -278,17 +382,45 @@
 			buildActionMask = 2147483647;
 			files = (
 				C78D2170AA77257BB288F927 /* AboutView.swift in Sources */,
-				9C71FD9AC95631CBBADFD849 /* AccountStore.swift in Sources */,
-				F1483DBE13BA90DE105BD61E /* AccountsView.swift in Sources */,
-				108C3F748E3F3EC604B1C798 /* CaptureOTPView.swift in Sources */,
-				51415CD7E76E63C6D618BAD0 /* ClipboardOTPWatcher.swift in Sources */,
-				A20FD5C4426601A530BBC2D1 /* LiveActivityManager.swift in Sources */,
-				DC9C7B7A455B920C199F8051 /* OTPAccount.swift in Sources */,
+				52E643345824A63BB661D5CD /* AppGroup.swift in Sources */,
+				86E0F469A2F2B548BA4B9EAC /* CapturedOTP.swift in Sources */,
+				37CEDE803D7639FED750EF09 /* InboxView.swift in Sources */,
 				17260790ED4BD748BA3C0F9F /* OTPActivityAttributes.swift in Sources */,
 				323D5B3A795D437BA99AAA40 /* OTPExtractor.swift in Sources */,
+				B04110294FE15FB7A4CEA4D2 /* OTPInboxViewModel.swift in Sources */,
 				565B10BCBEB479D7706727AE /* OTPIslandApp.swift in Sources */,
+				ABF160CB5B7D4D1215F10910 /* OTPPipeline.swift in Sources */,
+				F8817EC0A1090422E005DE54 /* OTPStore.swift in Sources */,
 				6655C5DB56CDA7C2D7B19204 /* RootView.swift in Sources */,
-				2043996891F88BF511AFE4C9 /* TOTPGenerator.swift in Sources */,
+				AD53C5CDF2D31401EB93B352 /* SetupView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7DD55EF232A7C649985359F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F96D43A7A7669AA22E56669E /* AppGroup.swift in Sources */,
+				5C7955F226E53F00EB2A51CA /* CapturedOTP.swift in Sources */,
+				3FCAA7D5CB95F745A561B4FE /* MessageFilterHandler.swift in Sources */,
+				C68C9DEF86C6293FBBB15D08 /* OTPActivityAttributes.swift in Sources */,
+				DD1B358D3874B1D414B35B04 /* OTPExtractor.swift in Sources */,
+				EB3594DC611687AD0D4AD6AC /* OTPPipeline.swift in Sources */,
+				91BB8B721A390E999819CB67 /* OTPStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1EF365525EC8039320C8ADB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0CA6B7EE5350240D2D45DB2 /* AppGroup.swift in Sources */,
+				ECCB4BD4A8AAA8CEF44D78CA /* CapturedOTP.swift in Sources */,
+				48E19AE3B74A9BAA86469FB5 /* NotificationService.swift in Sources */,
+				3BBF7726B0F82E3E1DFFD64E /* OTPActivityAttributes.swift in Sources */,
+				9CB1FEB4A6B4923DA6388551 /* OTPExtractor.swift in Sources */,
+				F6895F85A646CC26343618E7 /* OTPPipeline.swift in Sources */,
+				1A1F76FC68B91ECA10F379E4 /* OTPStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -300,9 +432,41 @@
 			target = 7B4FCCA6B288A1F5C1F50A52 /* OTPIslandWidget */;
 			targetProxy = 2F0A7B5F05A6BD577DD32516 /* PBXContainerItemProxy */;
 		};
+		C3ED15409A0FAB535F3D3F9A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 910D3FE40A2D19F4FF9BA234 /* OTPIslandMessageFilter */;
+			targetProxy = 1D48361B062691BA437823ED /* PBXContainerItemProxy */;
+		};
+		FECDF9765CECE12174CD9F4A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 249E851AFFDAC587EF3008C2 /* OTPIslandNotificationService */;
+			targetProxy = 215A889A439AC1B37AC05266 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		021B6B331772DBC7E52DA8E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OTPIsland/MessageFilter/OTPIslandMessageFilter.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OTPIsland/MessageFilter/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoebham.OTPIsland.messagefilter;
+				PRODUCT_NAME = OTPIslandMessageFilter;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		06F8B93A92AD0F8132A26087 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -368,6 +532,28 @@
 			};
 			name = Debug;
 		};
+		21C9FB73102B8DB84CCFB3D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OTPIsland/NotificationService/OTPIslandNotificationService.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OTPIsland/NotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoebham.OTPIsland.notificationservice;
+				PRODUCT_NAME = OTPIslandNotificationService;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		66F0598326952A5AB0E4B7ED /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -382,14 +568,13 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "OTP Island";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.shoebham.OTPIsland;
 				PRODUCT_NAME = OTPIsland;
 				SDKROOT = iphoneos;
@@ -398,26 +583,46 @@
 			};
 			name = Release;
 		};
-		A74BDBE606BF004CBFBCB65E /* Release */ = {
+		8C2BD5B224C5D2EB6EAA0839 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OTPIsland/NotificationService/OTPIslandNotificationService.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = OTPIsland/Widget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "OTP Island";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_FILE = OTPIsland/NotificationService/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoebham.OTPIsland.notificationservice;
+				PRODUCT_NAME = OTPIslandNotificationService;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A74BDBE606BF004CBFBCB65E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OTPIsland/Widget/OTPIslandWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OTPIsland/Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.shoebham.OTPIsland.widget;
 				PRODUCT_NAME = OTPIslandWidget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -436,14 +641,13 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "OTP Island";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.shoebham.OTPIsland;
 				PRODUCT_NAME = OTPIsland;
 				SDKROOT = iphoneos;
@@ -455,26 +659,46 @@
 		B738008D37B52F97049EE6FA /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OTPIsland/Widget/OTPIslandWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = OTPIsland/Widget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "OTP Island";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.shoebham.OTPIsland.widget;
 				PRODUCT_NAME = OTPIslandWidget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		DCD0268E344716D99C3558F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OTPIsland/MessageFilter/OTPIslandMessageFilter.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OTPIsland/MessageFilter/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoebham.OTPIsland.messagefilter;
+				PRODUCT_NAME = OTPIslandMessageFilter;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
 		};
 		DEAE0E7E71D702E83B73681D /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -546,11 +770,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		266B47CD2E536DFE829442A0 /* Build configuration list for PBXNativeTarget "OTPIslandNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21C9FB73102B8DB84CCFB3D4 /* Debug */,
+				8C2BD5B224C5D2EB6EAA0839 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		96E514D710CF0138088E775F /* Build configuration list for PBXNativeTarget "OTPIsland" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A8E3559EF4F9D4C01CA0AB2B /* Debug */,
 				66F0598326952A5AB0E4B7ED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D9D11A60578FAFEA40E23373 /* Build configuration list for PBXNativeTarget "OTPIslandMessageFilter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				021B6B331772DBC7E52DA8E6 /* Debug */,
+				DCD0268E344716D99C3558F1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

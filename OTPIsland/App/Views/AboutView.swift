@@ -4,29 +4,28 @@ struct AboutView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("How it works") {
-                    labeled("Capture", "Paste SMS/email text. Native NaturalLanguage + patterns pull out the OTP.")
-                    labeled("Dynamic Island", "While unlocked on Island devices, the code stays in the compact / expanded island.")
-                    labeled("Lock Screen", "A Live Activity shows the code in large monospaced type with a countdown.")
-                    labeled("Authenticator", "Optional TOTP accounts use CryptoKit (HMAC) — fully on-device.")
+                Section("What this app does") {
+                    Text("Captures one-time passwords from **incoming SMS** (via Message Filter) or **this app’s notifications**, then shows them on the **Dynamic Island** and **Lock Screen** in large type using Live Activities.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("On-device tech") {
+                    labeled("NaturalLanguage", "Tokenizes message text and scores OTP-like numbers near verification keywords.")
+                    labeled("IdentityLookup", "Message Filter extension receives unknown-sender SMS bodies from the system.")
+                    labeled("UserNotifications", "Notification Service Extension rewrites OTP pushes; local alerts when SMS OTPs are found.")
+                    labeled("ActivityKit", "Dynamic Island + Lock Screen Live Activity with countdown.")
                 }
 
                 Section("Privacy") {
-                    Text("OTP text never leaves the device. Extraction uses Apple’s on-device NaturalLanguage stack. TOTP secrets stay in app storage. Live Activities are rendered by the system UI.")
+                    Text("Message bodies are processed on-device only. OTPs stay in an App Group container shared by the app and its extensions. Nothing is uploaded.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
 
                 Section("Requirements") {
-                    labeled("iOS", "17.0+ (Live Activities / Dynamic Island)")
-                    labeled("Island hardware", "iPhone 14 Pro and later for Dynamic Island; Lock Screen Live Activity works on all supported devices.")
-                    labeled("Permission", "Enable Live Activities for OTP Island in Settings.")
-                }
-
-                Section("Limits") {
-                    Text("iOS does not allow third-party apps to read the SMS inbox. Paste the message, use the share sheet, or rely on TOTP accounts instead.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    labeled("iOS", "17.0+")
+                    labeled("Hardware", "Dynamic Island on iPhone 14 Pro and later; Lock Screen Live Activity on all supported devices.")
                 }
             }
             .navigationTitle("About")
